@@ -19,16 +19,17 @@ def main():
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT: return
-        kk_rct.move_ip(-1, 0)
+        sum_mv = [-1, 0]
         key_list = pg.key.get_pressed()
-        if key_list[pg.K_UP]:  # 上矢印キーが押されていたら
-            kk_rct.move_ip(0, -1)
-        if key_list[pg.K_DOWN]:  # 下矢印キーが押されていたら
-            kk_rct.move_ip(0, +1)
-        if key_list[pg.K_LEFT]:  # 左矢印キーが押されていたら
-            kk_rct.move_ip(-1, 0)
-        if key_list[pg.K_RIGHT]:  # 右矢印キーが押されていたら
-            kk_rct.move_ip(+2, 0)
+        if key_list[pg.K_UP]:
+            sum_mv[1] -= 1
+        if key_list[pg.K_DOWN]:
+            sum_mv[1] += 1
+        if key_list[pg.K_LEFT]:
+            sum_mv[0] -= 1
+        if key_list[pg.K_RIGHT]:
+            sum_mv[0] += 2  # 背景の流れ(-1)に勝つために +2 する
+        kk_rct.move_ip(sum_mv)
             
         x = tmr%3200
         screen.blit(bg_img, [-x, 0])
